@@ -1,7 +1,0 @@
-run_family,label,time_us,relative_to_nvlink4_ring
-nvlink_base,"NVLink 4, ring",4455.548,1.0
-nvlink_nvls1,"NVLink 4, NVLS (SimAI default, 4 chunks)",4806.921,1.0789
-nvlink_nvls1_ck16,"NVLink 4, NVLS (16 chunks)",4439.019,0.9963
-nvlink_nvls_pipe256,"NVLink 4, NVLS pipelined (our patch, upper bound)",2506.728,0.5626
-esun_base,"ESUN 4×800G, ring",5087.561,1.1418
-esun_N8,"ESUN 8×800G, ring",2653.21,0.5955

@@ -129,7 +129,7 @@ network with PFC and DCQCN, AICB/AIOB) is used unchanged apart from M1–M5.
 - **Mechanism, supported (source + trace).** SimCCL builds one ring channel per GPU in a server, so NVLink 4 (8 GPUs
   in one server) has 8 channels and ESUN (eight one-GPU "servers") has 1. In flow traces of the 256 MiB all-reduce,
   NVLink 4 flows (8 per link) finish 0.3% above their fair share, while a single ESUN flow finishes 2.9–3.1% above
-  its ideal time at 200–500 ns and 6.7% at 25 ns (`evidence/flow_traces/`, Figure S4).
+  its ideal time at 200–500 ns and 6.7% at 25 ns (`evidence/flow_traces/`, Figure S7).
 - **Unresolved.** The per-packet mechanism of the single-flow loss: 0.16–0.34 ns per packet beyond ideal, not
   dependent on link latency or window, and not equal to one ACK serialization time across bandwidths.
 - **Consequence.** About 2% at large ring messages (about 4% with 25 ns links) is simulator uncertainty that
@@ -149,7 +149,7 @@ network with PFC and DCQCN, AICB/AIOB) is used unchanged apart from M1–M5.
 ### I3. Software-delay ranking reversal
 
 - **Observation, supported.** With SimAI's default send-latency tables for ESUN only, ESUN is 15% faster than NVLink 4
-  at 4 KiB (ratio 0.850); with defaults on both fabrics it is 38.5% slower (1.385) (S1, S1b; Figure S1).
+  at 4 KiB (ratio 0.850); with defaults on both fabrics it is 38.5% slower (1.385) (S1, S1b; Figure S4).
 - **Mechanism, supported (source).** SimAI selects the NVLink table for GPUs in the same server and the network
   table otherwise, with different values per protocol (`entry.h`, `send_lat_table_*`). Our ESUN topology has one GPU per server, so it
   uses the network table; the protocol depends on message size.

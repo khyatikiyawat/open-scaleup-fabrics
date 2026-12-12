@@ -1,0 +1,7 @@
+run_family,label,time_us,time_over_nvlink4_ring
+nvlink_base,Ring,4455.548,1.0
+nvlink_nvls1,Default (4 chunks),4806.921,1.0789
+nvlink_nvls1_ck16,16 chunks,4439.019,0.9963
+nvlink_nvls_stream256,Delay only (256),4510.933,1.0124
+nvlink_nvls_pipe,Pipelined (64),2536.209,0.5692
+nvlink_nvls_pipe256,Pipelined (256),2506.728,0.5626

@@ -45,7 +45,7 @@ mechanisms (CBFC, LLR, SUE-T, load/store), because none of them is implemented.
 - **The pipelined NVLS result (0.563× ring time) is an upper bound**, not a prediction. SimAI's default NVLS shows
   no large-message gain; NVIDIA reports about 1.3× bus-bandwidth gain for real NVLS on 8 GPUs.
 - **The equal-bandwidth training step with 25 ns ESUN links (+5.0%) is excluded** as an unresolved simulator
-  artifact (MODIFICATIONS I5). It is absent from Figure 8.
+  artifact (MODIFICATIONS I5). It is absent from Figure 5.
 - **ESUN 8 × 800G being faster than NVLink 4 is a bandwidth-provisioning result**, not a protocol advantage.
 - **Repetitions inside a run are not independent trials.** The ten (or five or three) repetitions of a collective
   in one run share one simulation; their spread reflects simulated state (queues, timers), not measurement noise.

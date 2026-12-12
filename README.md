@@ -4,7 +4,8 @@ Packet-level simulation study comparing an 8-GPU **NVLink 4** domain with an **E
 ESUN** (Ethernet for Scale-Up Networking), using [SimAI](https://github.com/aliyun/SimAI) with its ns-3 backend.
 
 Course project for CS 6457 (Computer Networks), University of Virginia: *Investigating the Push for Open Standards
-for Scale-up and Scale-out Fabrics*. Authors: Nebil Ozer, Khyati Kiyawat.
+for Scale-up and Scale-out Fabrics*. Authors: Nebil Ozer, Khyati Kiyawat. Report:
+[report/final_report.pdf](report/final_report.pdf).
 
 > **Modeled ESUN, not native ESUN.** Both fabrics use SimAI's RDMA transport, the same ring algorithm and the same
 > software delay. "ESUN" here means ESUN's port speeds (800G ports), link latency and per-packet overhead (by
@@ -28,17 +29,20 @@ Ratios are ESUN time / NVLink 4 time for all-reduce unless stated. Details and e
 Simulator issues found along the way (single ring channel on ESUN, per-flow window, an excluded 25 ns training
 result) are documented in [docs/MODIFICATIONS.md](docs/MODIFICATIONS.md).
 
+Figures 1–5 of the report are regenerated from `results/all_runs.csv` by `figures/make_figures.py`; three are shown
+here.
+
 <p align="center">
-<img src="figures/png/fig2_baseline_collectives.png" width="760" alt="Figure 2: baseline collective times and ESUN slowdown"><br>
-<em>Figure 2. Baseline: time vs message size (left) and ESUN slowdown (right) for four collectives.</em>
+<img src="figures/png/fig2_bandwidth.png" width="760" alt="Figure 2: completion time normalized to NVLink 4 for 2, 4 and 8 ESUN ports and equal bandwidth"><br>
+<em>Figure 2. All-reduce and all-to-all completion time normalized to NVLink 4. ESUN link delay is 200 ns.</em>
 </p>
 <p align="center">
-<img src="figures/png/fig4_equal_bandwidth_latency.png" width="760" alt="Figure 4: equal bandwidth and equal latency"><br>
-<em>Figure 4. Equal bandwidth removes most of the large-message gap; equal latency removes the small-message gap.</em>
+<img src="figures/png/fig3_small_message_sensitivity.png" width="760" alt="Figure 3: 4 KiB all-reduce sensitivity to software delay and NVLink link delay"><br>
+<em>Figure 3. 4 KiB all-reduce: sensitivity to (a) common software delay and (b) configured NVLink link delay.</em>
 </p>
 <p align="center">
-<img src="figures/png/fig8_training_step.png" width="380" alt="Figure 8: training step time"><br>
-<em>Figure 8. Training step = compute + exposed communication.</em>
+<img src="figures/png/fig5_training_step.png" width="380" alt="Figure 5: training step time"><br>
+<em>Figure 5. 7B training step (tensor parallelism 8): compute and exposed communication.</em>
 </p>
 
 ## What is SimAI's, what is ours
@@ -62,10 +66,10 @@ result) are documented in [docs/MODIFICATIONS.md](docs/MODIFICATIONS.md).
 | `runs/plan.csv` | All 359 runs: topology, config, workload, environment |
 | `results/all_runs.csv` | One row per run (median of the repetitions inside the run) |
 | `evidence/` | SimAI's per-run summary output for all runs, 17 flow traces, window and PFC tables |
-| `figures/` | `make_figures.py`, report figures (PDF), plotted data (`data/`), diagrams |
+| `figures/` | `make_figures.py`, report Figures 1–5 and supplementary S1–S7 (PDF), plotted data (`data/`) |
 | `scripts/` | `reproduce_figures.sh`, `smoke_test.sh`, `compare_runs.py` |
 | `docs/` | `FINDINGS.md`, `REPORT_MAP.md`, `MODIFICATIONS.md`, `LIMITATIONS.md` |
-| `report/` | Final report (to be added) |
+| `report/` | Final report (PDF) |
 
 ## Requirements
 

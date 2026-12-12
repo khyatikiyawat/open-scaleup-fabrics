@@ -91,7 +91,7 @@ explanatory hypotheses.
 - H1.2 (a priori): more ESUN ports help large messages and do nothing for small ones.
 - H1.3 (post hoc, tested by F2/F3): at equal bandwidth, the large-message gap disappears; at equal bandwidth and
   latency, all differences disappear except those caused by the simulator.
-- Evidence: E1, E2, F2, F3. Figures 2, 3, 4.
+- Evidence: E1, E2, F2, F3. Figures 2, S1, S2.
 
 ### RQ2. Which parameters and modeling assumptions determine the gap?
 
@@ -104,18 +104,18 @@ explanatory hypotheses.
   (acknowledgments and per-packet processing in the RDMA model).
 - H2.6 (post hoc): remaining differences at equal bandwidth and latency come from simulator mechanisms (channel count,
   per-flow window). Partly supported by diagnostics D; one part unresolved.
-- Evidence: E3, E4, F1, S1, S1b, S3, D. Figures 5, 6, S1–S4.
+- Evidence: E3, E4, F1, S1, S1b, S3, D. Figures 3, S3–S7.
 
 ### RQ3. How does collective acceleration affect Ethernet's competitiveness?
 
 - H3.1 (a priori): an algorithm-controlled comparison (ring on both) underestimates NVLink's ecosystem advantage,
   because NVSwitch can reduce data in the switch (NVLS) and Ethernet scale-up switches currently do not in our model.
-- Evidence: E5, E5b, E5c, E5d. Figure 7.
+- Evidence: E5, E5b, E5c, E5d. Figure 4.
 
 ### RQ4. How do collective-level differences translate into training-step time?
 
 - H4.1 (a priori): a compute-dominated step hides most of a moderate communication penalty.
-- Evidence: E6, F2/F3 training steps, F4. Figure 8.
+- Evidence: E6, F2/F3 training steps, F4. Figure 5.
 
 ---
 
@@ -269,7 +269,7 @@ Ratios are ESUN time / NVLink 4 time unless stated. All values from `results/all
 | Takeaway | Under equal software assumptions the gap is about 6% for small and 12–14% for large collectives. |
 | Implication | The baseline gap is set by two parameters, latency and bandwidth, examined below. |
 | Limitations | One switch, 8 GPUs, ring only, no hardware validation. |
-| Evidence | `nvlink_base__*`, `esun_base__*`; Figure 2; `figures/data/fig2*.csv`. |
+| Evidence | `nvlink_base__*`, `esun_base__*`; Figures 2 and S1; `figures/data/fig2_bandwidth.csv`, `figS1*.csv`. |
 
 ### 4.2 Bandwidth: 2, 4, 8 × 800G (E2) — RQ1
 
@@ -285,7 +285,7 @@ Ratios are ESUN time / NVLink 4 time unless stated. All values from `results/all
 | Takeaway | Large-message results follow provisioned bandwidth; a fabric with more bandwidth wins at large sizes. |
 | Implication | ESUN's advantage at 8 × 800G is a bandwidth provisioning result, not a protocol advantage. |
 | Limitations | No per-port load balancing, no multi-plane topology. |
-| Evidence | `esun_N2__*`, `esun_N8__*`; Figure 3. |
+| Evidence | `esun_N2__*`, `esun_N8__*`; Figure 2. |
 
 ### 4.3 Equal bandwidth, then equal bandwidth and latency (F2, F3) — RQ1, RQ2
 
@@ -301,7 +301,7 @@ Ratios are ESUN time / NVLink 4 time unless stated. All values from `results/all
 | Takeaway | Under the same transport model, equal bandwidth and latency give near-equal collective times, except for a ring residual caused by the simulator. |
 | Implication | The modeled gap is a parameter gap, not a protocol gap. |
 | Limitations | 4.5 × 800G is not a real port count; the equivalence holds only in this transport model. |
-| Evidence | `esun_iso3600__*`, `esun_iso3600_lat25__*`; Figure 4. |
+| Evidence | `esun_iso3600__*`, `esun_iso3600_lat25__*`; Figures 2 and S2. |
 
 ### 4.4 Link latency and software delay (E3, F1, S3) — RQ2
 
@@ -317,7 +317,7 @@ Ratios are ESUN time / NVLink 4 time unless stated. All values from `results/all
 | Takeaway | The small-message gap is whatever the latency assumptions make it; with a large software delay it is small. |
 | Implication | Hardware measurements of switch latency and per-step software overhead are the most important missing inputs. |
 | Limitations | Ring algorithm only; no protocol-specific latency (e.g., LLR or credit return). |
-| Evidence | `esun_lat300__*`, `esun_lat500__*`, `nvlink_lat100*`, `nvlink_lat200*`, `*_sl0/1/3__*`; Figures 5 and S2. |
+| Evidence | `esun_lat300__*`, `esun_lat500__*`, `nvlink_lat100*`, `nvlink_lat200*`, `*_sl0/1/3__*`; Figures 3 and S3. |
 
 ### 4.5 Default vs equalized software delays (S1, S1b) — RQ2
 
@@ -331,7 +331,7 @@ Ratios are ESUN time / NVLink 4 time unless stated. All values from `results/all
 | Takeaway | Software-delay assumptions can reverse the ranking. Equal settings are required for a fair comparison. |
 | Implication | Published simulator comparisons must report software-delay settings. |
 | Limitations | Neither setting is a hardware measurement. |
-| Evidence | `esun_sendlat_default__*`, `nvlink_sendlat_default__*`; Figure S1. |
+| Evidence | `esun_sendlat_default__*`, `nvlink_sendlat_default__*`; Figure S4. |
 
 ### 4.6 Header overhead and packet size (E4) — RQ2
 
@@ -347,7 +347,7 @@ Ratios are ESUN time / NVLink 4 time unless stated. All values from `results/all
 | Takeaway | Header size is a second-order effect at 4 KiB packets; small packets are costly in this model mainly because of per-packet costs that real hardware may not have. |
 | Implication | Packet-size results need a transport model with realistic ACK behavior before they can be applied to ESUN. |
 | Limitations | Rate scaling is exact for goodput only; ESUN-specific per-packet behavior not modeled. |
-| Evidence | `esun_P256_*`, `esun_P1024_*`, `esun_P4096_O82__*`; Figures 6, S4. |
+| Evidence | `esun_P256_*`, `esun_P1024_*`, `esun_P4096_O82__*`; Figures S5, S7. |
 
 ### 4.7 In-switch reduction, NVLS (E5, E5b, E5c, E5d) — RQ3
 
@@ -364,7 +364,7 @@ Ratios are ESUN time / NVLink 4 time unless stated. All values from `results/all
 | Takeaway | In-switch reduction can change the comparison substantially, but our number is an upper bound. |
 | Implication | Ethernet scale-up would need in-network reduction to compete with NVLS for large all-reduce. |
 | Limitations | Not a validated NVSwitch model; 0.563× is not a prediction. |
-| Evidence | `nvlink_nvls1__*`, `nvlink_nvls1_ck16__*`, `nvlink_nvls_stream*__*`, `nvlink_nvls_pipe*__*`; Figure 7. |
+| Evidence | `nvlink_nvls1__*`, `nvlink_nvls1_ck16__*`, `nvlink_nvls_stream*__*`, `nvlink_nvls_pipe*__*`; Figure 4. |
 
 ### 4.8 Simulator diagnostics: ring residual and window (D, flow trace) — RQ2
 
@@ -377,7 +377,7 @@ Ratios are ESUN time / NVLink 4 time unless stated. All values from `results/all
 | Analysis | Supported: the ring residual is a single-flow throughput loss in the RDMA model. Eight concurrent flows fill the link; one flow does not. With 25 ns links the window (53 KB) also limits the single flow. Unresolved: the per-packet mechanism of the single-flow loss. It costs 0.16–0.34 ns per packet, does not depend on link latency or window, and does not match one ACK serialization time across bandwidths. |
 | Takeaway | Treat about 2% at large ring messages (about 4% with 25 ns links) as simulator uncertainty that penalizes ESUN. |
 | Limitations | Time-boxed; no packet-level trace of the egress queue. |
-| Evidence | `evidence/runs/diag_*`, `evidence/flow_traces/`, `evidence/window_bdp.csv`, `figures/data/figS3_diagnostics.csv`, `figS4_flow_trace.csv`; Figures S3, S4. |
+| Evidence | `evidence/runs/diag_*`, `evidence/flow_traces/`, `evidence/window_bdp.csv`, `figures/data/figS6_diagnostics.csv`, `figS7_flow_trace.csv`; Figures S6, S7. |
 
 ### 4.9 Training step (E6, F2/F3 training, F4) — RQ4
 
@@ -394,7 +394,7 @@ Ratios are ESUN time / NVLink 4 time unless stated. All values from `results/all
 | Takeaway | For this compute-heavy step, collective penalties shrink by about a factor of 5 at the step level. |
 | Implication | Workloads with a larger communication share (faster compute, inference decode, MoE all-to-all, larger domains) would be more sensitive; we did not simulate them. |
 | Limitations | One model, one step, H100 NVL compute (slower than SXM), no compute-communication overlap, no pipeline or data parallelism. |
-| Evidence | `e6_*` runs, `diag_gap_*` runs; Figure 8. |
+| Evidence | `e6_*` runs, `diag_gap_*` runs; Figure 5. |
 
 ---
 
@@ -545,28 +545,27 @@ The mapping uses the original study plan (not included).
 
 ## 9. Figures and tables
 
-All figures: `figures/*.pdf` (vector, fonts embedded), generated by
-`figures/make_figures.py` from `results/all_runs.csv` (S4 also reads `evidence/flow_traces/*/fct.txt`); plotted
-values in `figures/data/*.csv`. Widths: 7.0 in (two-column span) or 3.4 in (one column). Colors: NVLink 4 green #4a8500, ESUN purple #7c4ddb (darker = less
-bandwidth), compute gray.
+All figures: `figures/*.pdf` (vector, fonts embedded), generated by `figures/make_figures.py` from
+`results/all_runs.csv` (S7 also reads `evidence/flow_traces/*/fct.txt`); plotted values in `figures/data/*.csv`.
+Figures 1–5 are the figures of `report/final_report.pdf`; S1–S7 show results stated in the report text. Colors:
+NVLink 4 green #4a8500, ESUN purple #7c4ddb (darker = less bandwidth).
 
 | # | File | Width | Content |
 |---|---|---|---|
-| 1a | `fig1a_simai_pipeline.pdf` | 7.0 in | SimAI pipeline and our modifications |
-| 1b | `fig1b_fabrics.pdf` | 7.0 in | Modeled fabrics: what is and is not modeled |
-| 2 | `fig2_baseline_collectives.pdf` | 7.0 in | (a) time vs size, (b) % slower for 4 collectives |
-| 3 | `fig3_bandwidth.pdf` | 7.0 in | 2/4/8 × 800G, all-reduce and all-to-all |
-| 4 | `fig4_equal_bandwidth_latency.pdf` | 7.0 in | Equal bandwidth, equal bandwidth and latency |
-| 5 | `fig5_latency_software_delay.pdf` | 7.0 in | 4 KiB time vs link latency, 0 and 11.8 µs software delay |
-| 6 | `fig6_packet_header.pdf` | 3.4 in | Payload × overhead at 1 GiB |
-| 7 | `fig7_nvls.pdf` | 3.4 in | NVLS variants vs ring, 1 GiB |
-| 8 | `fig8_training_step.pdf` | 3.4 in | Step = compute + exposed communication |
-| S1 | `figS1_software_delay_defaults.pdf` | 3.4 in | Ranking reversal with SimAI defaults |
-| S2 | `figS2_esun_latency.pdf` | 3.4 in | ESUN 200/300/500 ns vs size |
-| S3 | `figS3_diagnostics.pdf` | 3.4 in | One-setting diagnostic runs |
-| S4 | `figS4_flow_trace.pdf` | 3.4 in | Flow completion above ideal (single vs eight flows) |
+| 1 | `fig1_simai_workflow.pdf` | 7.0 in | SimAI workflow and the code we fixed |
+| 2 | `fig2_bandwidth.pdf` | 7.0 in | Time / NVLink 4 time vs size: 2/4/8 × 800G and equal bandwidth |
+| 3 | `fig3_small_message_sensitivity.pdf` | 7.0 in | 4 KiB ratio vs software delay and NVLink 4 link delay |
+| 4 | `fig4_nvls.pdf` | 3.4 in | NVLS variants vs ring, 1 GiB |
+| 5 | `fig5_training_step.pdf` | 3.4 in | Step = compute + exposed communication |
+| S1 | `figS1_baseline_collectives.pdf` | 7.0 in | (a) time vs size, (b) % slower for 4 collectives |
+| S2 | `figS2_equal_bandwidth_latency.pdf` | 7.0 in | Equal bandwidth, equal bandwidth and latency |
+| S3 | `figS3_esun_link_latency.pdf` | 3.4 in | ESUN 200/300/500 ns vs size |
+| S4 | `figS4_software_delay_defaults.pdf` | 3.4 in | Ranking reversal with SimAI defaults |
+| S5 | `figS5_packet_header.pdf` | 3.4 in | Payload × overhead at 1 GiB |
+| S6 | `figS6_diagnostics.pdf` | 3.4 in | One-setting diagnostic runs |
+| S7 | `figS7_flow_trace.pdf` | 3.4 in | Flow completion above ideal (single vs eight flows) |
 
-The 25 ns training step is deliberately absent from Figure 8.
+Equal-bandwidth training steps (F2, F3) are not in Figure 5; the 25 ns step is excluded (MODIFICATIONS I5).
 
 Tables in this file: simulator survey (Section 7), parameter provenance (3.2), native vs modeled features (3.7),
 modifications (3.8), inventory (8.1), abstractions and bias (3.5), latency terminology (3.3), packet overhead (3.4),

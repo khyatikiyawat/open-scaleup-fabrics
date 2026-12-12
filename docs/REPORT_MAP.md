@@ -1,7 +1,7 @@
 # Report-to-experiment map
 
-The final report is not yet in this repository (`report/README.md`). This map follows the structure of the results
-it is built from: figures, tables and the numbered result sections. Every number can be recomputed with
+Maps the final report (`report/final_report.pdf`) and the supplementary figures to runs, data and commands. Result
+sections follow `docs/FINDINGS.md`. Every number can be recomputed with
 `python tools/report_numbers.py`, which checks 141 stated values against the data and writes
 `results/report_numbers.md` (claim ids in the last column below).
 
@@ -23,19 +23,20 @@ Common facts for every row:
 
 | Figure | Content | Groups | Run families (`<family>__<collective>_<size>`) | Plotted data | Assumptions beyond A0 | Claim ids |
 |---|---|---|---|---|---|---|
-| 1a `fig1a_simai_pipeline` | SimAI pipeline and our changes | — | none (diagram) | — | — | — |
-| 1b `fig1b_fabrics` | Modeled fabrics, modeled vs not modeled | — | none (diagram) | — | — | — |
-| 2 `fig2_baseline_collectives` | Time vs size and % slower, 4 collectives | E1 | `nvlink_base`, `esun_base` × 4 collectives × 10 sizes (80 runs) | `fig2a_baseline_times.csv`, `fig2b_baseline_pct.csv` | — | E1-* |
-| 3 `fig3_bandwidth` | 2 / 4 / 8 × 800G | E2 | `esun_N2`, `esun_base`, `esun_N8`, `nvlink_base`; all-reduce, all-to-all | `fig3_bandwidth.csv` | Ports aggregated into one link | E2-* |
-| 4 `fig4_equal_bandwidth_latency` | Equal bandwidth; equal bandwidth and latency | F2, F3 | `esun_base`, `esun_iso3600`, `esun_iso3600_lat25`, `nvlink_base` | `fig4_equal_bandwidth.csv` | 4.5 × 800G is not a real port count | F23-*, F2-* |
-| 5 `fig5_latency_software_delay` | 4 KiB time vs link latency, 0 and 11.8 µs delay | E3, F1, S3 | `nvlink_{base,lat100,lat200}`, `esun_{base,lat300,lat500}` and their `_sl0/_sl1/_sl3` variants | `fig5_latency_software_delay.csv` | Software delay varied (0, 1, 3 µs) | E3-*, S3-*, F1-* |
-| 6 `fig6_packet_header` | Payload × overhead at 1 GiB | E4 | `esun_P{256,1024,4096}_O{54,82}`, `esun_base`, `nvlink_base`; all-reduce 1 GiB | `fig6_packet_header.csv` | Rate scaling; one ACK per packet | E4-* |
-| 7 `fig7_nvls` | NVLS variants vs ring, 1 GiB | E5, E5b, E5d | `nvlink_base`, `nvlink_nvls1`, `nvlink_nvls1_ck16`, `nvlink_nvls_pipe256`, `esun_base`, `esun_N8` | `fig7_nvls.csv` | NVLS on (E5); M3 extension (E5d, upper bound) | E5-* |
-| 8 `fig8_training_step` | Step = compute + exposed communication | E6, F2 | `e6_nvlink`, `e6_esun_N2`, `e6_esun_N4`, `e6_esun_iso3600`, `e6_esun_N8` | `fig8_training_step.csv` | AICB workload, H100 NVL compute (W4, W5); 25 ns step excluded | E6-* |
-| S1 `figS1_software_delay_defaults` | Ranking reversal with SimAI defaults | S1, S1b | `esun_sendlat_default`, `nvlink_sendlat_default`, `esun_base`, `nvlink_base` | `figS1_software_delay_defaults.csv` | `AS_SEND_LAT` unset (SimAI tables) | S1-* |
-| S2 `figS2_esun_latency` | ESUN 200 / 300 / 500 ns vs size | E3 | `esun_base`, `esun_lat300`, `esun_lat500`, `nvlink_base` | `figS2_esun_latency.csv` | — | E3-* |
-| S3 `figS3_diagnostics` | One-setting diagnostic runs | D | `diag_nowin_*`, `diag_ackprio_*`, `diag_noqcn_*` and their sources, all-reduce 256 MiB | `figS3_diagnostics.csv` | One config line changed per run | D-* |
-| S4 `figS4_flow_trace` | Flow completion above ideal | D (trace) | 17 families at all-reduce 256 MiB; `evidence/flow_traces/<run_id>/fct.txt` | `figS4_flow_trace.csv` | NVLink 4 ideal divided by 8 flows per link | T-* |
+| 1 `fig1_simai_workflow` | SimAI workflow and the code we fixed | — | none (diagram) | — | — | — |
+| 2 `fig2_bandwidth` | Time / NVLink 4 time vs size: 2 / 4 / 8 × 800G and equal bandwidth | E1, E2, F2 | `nvlink_base`, `esun_N2`, `esun_base`, `esun_N8`, `esun_iso3600`; all-reduce, all-to-all | `fig2_bandwidth.csv` | Ports aggregated into one link; 4.5 × 800G is not a real port count | E1-*, E2-*, F23-* |
+| 3 `fig3_small_message_sensitivity` | 4 KiB ratio vs (a) software delay, (b) NVLink 4 link delay | E3, F1, S3 | (a) `esun_{sl0,sl1,sl3,base}` / `nvlink_{sl0,sl1,sl3,base}`; (b) `esun_{sl0,base}` / `nvlink_{,lat100_,lat200_}sl0`, `nvlink_{base,lat100,lat200}` | `fig3_small_message_sensitivity.csv` | Software delay varied (0, 1, 3 µs); NVLink 4 latency varied | S3-*, F1-* |
+| 4 `fig4_nvls` | NVLS variants vs ring, 1 GiB | E5, E5b–E5d | `nvlink_base`, `nvlink_nvls1`, `nvlink_nvls1_ck16`, `nvlink_nvls_stream256`, `nvlink_nvls_pipe`, `nvlink_nvls_pipe256` | `fig4_nvls.csv` | NVLS on (E5); M3 extension (E5d, upper bound) | E5-* |
+| 5 `fig5_training_step` | Step = compute + exposed communication | E6 | `e6_nvlink`, `e6_esun_N2`, `e6_esun_N4`, `e6_esun_N8` | `fig5_training_step.csv` | AICB workload, H100 NVL compute (W4, W5) | E6-* |
+| S1 `figS1_baseline_collectives` | Time vs size and % slower, 4 collectives | E1 | `nvlink_base`, `esun_base` × 4 collectives × 10 sizes (80 runs) | `figS1a_baseline_times.csv`, `figS1b_baseline_pct.csv` | — | E1-* |
+| S2 `figS2_equal_bandwidth_latency` | Equal bandwidth; equal bandwidth and latency | F2, F3 | `esun_base`, `esun_iso3600`, `esun_iso3600_lat25`, `nvlink_base` | `figS2_equal_bandwidth_latency.csv` | 4.5 × 800G is not a real port count | F23-*, F2-* |
+| S3 `figS3_esun_link_latency` | ESUN 200 / 300 / 500 ns vs size | E3 | `esun_base`, `esun_lat300`, `esun_lat500`, `nvlink_base` | `figS3_esun_link_latency.csv` | — | E3-* |
+| S4 `figS4_software_delay_defaults` | Ranking reversal with SimAI defaults | S1, S1b | `esun_sendlat_default`, `nvlink_sendlat_default`, `esun_base`, `nvlink_base` | `figS4_software_delay_defaults.csv` | `AS_SEND_LAT` unset (SimAI tables) | S1-* |
+| S5 `figS5_packet_header` | Payload × overhead at 1 GiB | E4 | `esun_P{256,1024,4096}_O{54,82}`, `esun_base`, `nvlink_base`; all-reduce 1 GiB | `figS5_packet_header.csv` | Rate scaling; one ACK per packet | E4-* |
+| S6 `figS6_diagnostics` | One-setting diagnostic runs | D | `diag_nowin_*`, `diag_ackprio_*`, `diag_noqcn_*` and their sources, all-reduce 256 MiB | `figS6_diagnostics.csv` | One config line changed per run | D-* |
+| S7 `figS7_flow_trace` | Flow completion above ideal | D (trace) | 17 families at all-reduce 256 MiB; `evidence/flow_traces/<run_id>/fct.txt` | `figS7_flow_trace.csv` | NVLink 4 ideal divided by 8 flows per link | T-* |
+
+Figures 1–5 are the report's figures. S1–S7 show results the report states in the text without a figure.
 
 ## Result sections
 

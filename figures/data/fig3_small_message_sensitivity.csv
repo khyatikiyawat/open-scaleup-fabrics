@@ -1,0 +1,11 @@
+panel,x_axis,x,esun_run_family,nvlink_run_family,esun_over_nvlink4_4KiB
+a,software_delay_us,0,esun_sl0,nvlink_sl0,7.4232
+a,software_delay_us,1,esun_sl1,nvlink_sl1,1.6447
+a,software_delay_us,3,esun_sl3,nvlink_sl3,1.2303
+a,software_delay_us,11.8,esun_base,nvlink_base,1.0602
+b,nvlink_link_delay_ns (software delay 0 us),25,esun_sl0,nvlink_sl0,7.4232
+b,nvlink_link_delay_ns (software delay 0 us),100,esun_sl0,nvlink_lat100_sl0,2.0123
+b,nvlink_link_delay_ns (software delay 0 us),200,esun_sl0,nvlink_lat200_sl0,1.0204
+b,nvlink_link_delay_ns (software delay 11.8 us),25,esun_base,nvlink_base,1.0602
+b,nvlink_link_delay_ns (software delay 11.8 us),100,esun_base,nvlink_lat100,1.0341
+b,nvlink_link_delay_ns (software delay 11.8 us),200,esun_base,nvlink_lat200,1.0013

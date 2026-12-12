@@ -51,7 +51,7 @@ def rounded(value, stated):
     return Decimal(repr(value)).quantize(q, rounding=ROUND_HALF_UP)
 
 
-# ---------------------------------------------------------------- E1 baseline (Figure 2)
+# ---------------------------------------------------------------- E1 baseline (Figure S1)
 for c, s4, s1g in (("allreduce", "1.060", "1.142"), ("allgather", "1.059", "1.142"),
                    ("reducescatter", "1.059", "1.142"), ("alltoall", "1.058", "1.125")):
     claim(f"E1-{c}-4K", "E1", f"ESUN 4x800G / NVLink 4, {c}, 4 KiB", ratio(f"esun_base__{c}_4K", f"nvlink_base__{c}_4K"),
@@ -67,7 +67,7 @@ claim("E1-ring-vs-a2a", "E1", "ring / all-to-all ratio excess at 1 GiB (%)",
       100 * (ratio("esun_base__allreduce_1G", "nvlink_base__allreduce_1G") /
              ratio("esun_base__alltoall_1G", "nvlink_base__alltoall_1G") - 1), "1.5", "E1 1 GiB rows")
 
-# ---------------------------------------------------------------- E2 bandwidth (Figure 3)
+# ---------------------------------------------------------------- E2 bandwidth (Figure 2)
 for fam, c, s in (("esun_N2", "allreduce", "2.207"), ("esun_N2", "alltoall", "2.245"),
                   ("esun_N8", "allreduce", "0.595"), ("esun_N8", "alltoall", "0.566")):
     claim(f"E2-{fam}-{c}-1G", "E2", f"{fam} / NVLink 4, {c}, 1 GiB", ratio(f"{fam}__{c}_1G", f"nvlink_base__{c}_1G"), s,
@@ -82,7 +82,7 @@ for fam, s in (("esun_N2", "1.060"), ("esun_N8", "1.060")):
     claim(f"E2-{fam}-AR-4K", "E2", f"{fam} / NVLink 4, all-reduce, 4 KiB", ratio(f"{fam}__allreduce_4K", "nvlink_base__allreduce_4K"), s,
           f"{fam}__allreduce_4K")
 
-# ---------------------------------------------------------------- F2/F3 equal bandwidth and latency (Figure 4)
+# ---------------------------------------------------------------- F2/F3 equal bandwidth and latency (Figures 2, S2)
 for rid, s in (("esun_iso3600__allreduce_4K", "1.060"), ("esun_iso3600__allreduce_1G", "1.018"),
                ("esun_iso3600__alltoall_1G", "1.001"), ("esun_iso3600_lat25__allreduce_4K", "1.001"),
                ("esun_iso3600_lat25__alltoall_4K", "1.000"), ("esun_iso3600_lat25__alltoall_1G", "1.0005"),
@@ -95,7 +95,7 @@ for c, s in (("allreduce", "88"), ("alltoall", "99")):
     claim(f"F2-gapclosed-{c}", "F2", f"share of the 1 GiB {c} gap removed by equal bandwidth (%)", 100 * (1 - iso / base), s,
           f"esun_base__{c}_1G; esun_iso3600__{c}_1G")
 
-# ---------------------------------------------------------------- E3, F1, S3 latency and software delay (Figure 5, S2)
+# ---------------------------------------------------------------- E3, F1, S3 latency and software delay (Figures 3, S3)
 for fam, s4, s1g in (("esun_lat300", "1.094", "1.144"), ("esun_lat500", "1.161", "1.146")):
     claim(f"E3-{fam}-4K", "E3", f"{fam} / NVLink 4, all-reduce 4 KiB", ratio(f"{fam}__allreduce_4K", "nvlink_base__allreduce_4K"), s4, fam)
     claim(f"E3-{fam}-1G", "E3", f"{fam} / NVLink 4, all-reduce 1 GiB", ratio(f"{fam}__allreduce_1G", "nvlink_base__allreduce_1G"), s1g, fam)
@@ -110,7 +110,7 @@ for n, s in (("nvlink_lat100__allreduce_4K", "1.034"), ("nvlink_lat200__allreduc
 for n, s in (("nvlink_lat100_sl0__allreduce_4K", "2.01"), ("nvlink_lat200_sl0__allreduce_4K", "1.02")):
     claim(f"F1-{n}", "F1", f"ESUN / NVLink 4 at {n.split('__')[0]} (no delay), 4 KiB", ratio("esun_sl0__allreduce_4K", n), s, n)
 
-# ---------------------------------------------------------------- S1/S1b software-delay defaults (Figure S1)
+# ---------------------------------------------------------------- S1/S1b software-delay defaults (Figure S4)
 for size, s in (("4K", "0.850"), ("16M", "1.459"), ("1G", "1.175")):
     claim(f"S1-esunonly-{size}", "S1", f"SimAI defaults for ESUN only vs NVLink 4 at 11.8 us, {size}",
           ratio(f"esun_sendlat_default__allreduce_{size}", f"nvlink_base__allreduce_{size}"), s, "esun_sendlat_default")
@@ -119,7 +119,7 @@ for size, s in (("4K", "1.385"), ("16M", "1.171"), ("1G", "1.175")):
           ratio(f"esun_sendlat_default__allreduce_{size}", f"nvlink_sendlat_default__allreduce_{size}"), s,
           "esun_sendlat_default; nvlink_sendlat_default")
 
-# ---------------------------------------------------------------- E4 packet size and overhead (Figure 6)
+# ---------------------------------------------------------------- E4 packet size and overhead (Figure S5)
 for fam, s in (("esun_P4096_O82", "1.006"), ("esun_P1024_O54", "1.114"), ("esun_P1024_O82", "1.117"),
                ("esun_P256_O54", "1.561"), ("esun_P256_O82", "1.489")):
     claim(f"E4-{fam}", "E4", f"{fam} / ESUN baseline, all-reduce 1 GiB", ratio(f"{fam}__allreduce_1G", "esun_base__allreduce_1G"), s, fam)
@@ -131,7 +131,7 @@ claim("E4-O82-max", "E4", "largest 82 B vs 54 B difference at 4096 B payload, an
 for fam, s in (("esun_base", "14"), ("esun_P256_O54", "78")):
     claim(f"E4-vsNVL-{fam}", "E4", f"{fam} slower than NVLink 4 at 1 GiB (%)", pct(f"{fam}__allreduce_1G", "nvlink_base__allreduce_1G"), s, fam)
 
-# ---------------------------------------------------------------- E5 NVLS (Figure 7)
+# ---------------------------------------------------------------- E5 NVLS (Figure 4)
 for fam, s in (("nvlink_nvls1", "1.079"), ("nvlink_nvls1_ck16", "0.996"), ("nvlink_nvls_stream256", "1.012"),
                ("nvlink_nvls_pipe", "0.569"), ("nvlink_nvls_pipe256", "0.563")):
     claim(f"E5-{fam}", "E5", f"{fam} / NVLink 4 ring, all-reduce 1 GiB", ratio(f"{fam}__allreduce_1G", "nvlink_base__allreduce_1G"), s, fam)
@@ -141,7 +141,7 @@ for fam, s in (("esun_base", "2.03"), ("esun_N8", "1.058")):
 claim("E5-speedup-time", "E5", "pipelined NVLS speed-up in time at 1 GiB (x)",
       1 / ratio("nvlink_nvls_pipe256__allreduce_1G", "nvlink_base__allreduce_1G"), "1.78", "nvlink_nvls_pipe256")
 
-# ---------------------------------------------------------------- E6 training step (Figure 8)
+# ---------------------------------------------------------------- E6 training step (Figure 5)
 for rid, s_tot, s_exp in (("e6_nvlink", "1037.4", "183.6"), ("e6_esun_N2", "1150.3", "296.5"), ("e6_esun_N4", "1056.0", "202.2"),
                           ("e6_esun_iso3600", "1045.0", "191.3"), ("e6_esun_N8", "1007.7", "154.0"),
                           ("e6_esun_iso3600_lat25", "1089.3", "235.5")):
@@ -188,7 +188,7 @@ for rid, s in (("e6_nvlink", "300.4"), ("e6_esun_iso3600", "313.1")):
     claim(f"F4-{rid}-const", "F4", f"{rid}: per-layer all-reduce (us), constant (max - min < 0.1 us)",
           statistics.median(v) if max(v) - min(v) < 0.1 else float("nan"), s, rid)
 
-# ---------------------------------------------------------------- D diagnostics (Figure S3)
+# ---------------------------------------------------------------- D diagnostics (Figures S6, S7)
 for d, b, s in (("diag_nowin_nvlink_base__allreduce_256M", "nvlink_base__allreduce_256M", "0.0"),
                 ("diag_nowin_esun_base__allreduce_256M", "esun_base__allreduce_256M", "0.0"),
                 ("diag_nowin_esun_iso3600_lat25__allreduce_256M", "esun_iso3600_lat25__allreduce_256M", "-3.1"),
