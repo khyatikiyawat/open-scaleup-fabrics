@@ -1,0 +1,12 @@
+HYBRID_TRANSFORMER_FWD_IN_BCKWD model_parallel_NPU_group: 8 ep: 1 pp: 1 vpp: 1 ga: 1 all_gpus: 8 checkpoints: 0 checkpoint_initiates: 0
+10
+micro_allgather_0	-1	1	ALLGATHER	4194304	1	NONE	0	1	NONE	0	1
+micro_allgather_1	-1	1	ALLGATHER	4194304	1	NONE	0	1	NONE	0	1
+micro_allgather_2	-1	1	ALLGATHER	4194304	1	NONE	0	1	NONE	0	1
+micro_allgather_3	-1	1	ALLGATHER	4194304	1	NONE	0	1	NONE	0	1
+micro_allgather_4	-1	1	ALLGATHER	4194304	1	NONE	0	1	NONE	0	1
+micro_allgather_5	-1	1	ALLGATHER	4194304	1	NONE	0	1	NONE	0	1
+micro_allgather_6	-1	1	ALLGATHER	4194304	1	NONE	0	1	NONE	0	1
+micro_allgather_7	-1	1	ALLGATHER	4194304	1	NONE	0	1	NONE	0	1
+micro_allgather_8	-1	1	ALLGATHER	4194304	1	NONE	0	1	NONE	0	1
+micro_allgather_9	-1	1	ALLGATHER	4194304	1	NONE	0	1	NONE	0	1

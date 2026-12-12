@@ -1,0 +1,49 @@
+train_iter:10
+Emb:
+    time_gpu_max: 735.7760071754456
+    time_gpu_min: 472.0959961414337
+    time_gpu_avg: 508.025598526001
+layernorm:
+    time_gpu_max: 73.82400333881378
+    time_gpu_min: 50.335999578237534
+    time_gpu_avg: 58.645066732747686
+atten_qkv:
+    time_gpu_max: 165.3120070695877
+    time_gpu_min: 133.2480013370514
+    time_gpu_avg: 136.77902213401265
+atten_flash:
+    time_gpu_max: 237.5359982252121
+    time_gpu_min: 204.03200387954712
+    time_gpu_avg: 208.87520015239716
+atten_linear:
+    time_gpu_max: 116.48000031709671
+    time_gpu_min: 98.75199943780899
+    time_gpu_avg: 101.9175999901361
+layernorm2:
+    time_gpu_max: 71.29599899053574
+    time_gpu_min: 55.456001311540604
+    time_gpu_avg: 57.638488844450976
+mlp_linear_1:
+    time_gpu_max: 217.75999665260315
+    time_gpu_min: 204.03200387954712
+    time_gpu_avg: 207.7436447557476
+mlp_gelu:
+    time_gpu_max: 79.00799810886383
+    time_gpu_min: 69.40799951553345
+    time_gpu_avg: 71.10400015695228
+mlp_linear_2:
+    time_gpu_max: 162.56000101566315
+    time_gpu_min: 133.215993642807
+    time_gpu_avg: 135.98364446726112
+layernorm_post:
+    time_gpu_max: 59.29600074887276
+    time_gpu_min: 56.60799890756607
+    time_gpu_avg: 57.96799995005131
+logit_time:
+    time_gpu_max: 433.6319863796234
+    time_gpu_min: 415.5200123786926
+    time_gpu_avg: 419.9455976486206
+param_time:
+    time_gpu_max: 266.84799790382385
+    time_gpu_min: 261.9520127773285
+    time_gpu_avg: 264.59839940071106

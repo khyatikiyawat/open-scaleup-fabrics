@@ -1,0 +1,8 @@
+File name, Expose DP comm, Expose DP_EP comm, Expose TP comm, Expose_EP_comm, Expose_PP_comm, bubble time, total comp, total exposed comm, Total time
+test1, 0 (0.00%), 0 (0.00%), 1647 (100.00%), 0 (0.00%), 0 (0.00%), 0 (0.00%), 0 (0.00%), 1647 (100.00%), 1647
+layer_name,test1,fwd compute,wg compute,ig compute,fwd exposed comm,wg exposed comm,ig exposed comm,fwd total comm,algbw,busbw,wg total comm,algbw,busbw,ig total comm,algbw,busbw,workload finished at
+micro_alltoall_0,test1,0.001000,0.001000,0.001000,549.125000,0.000000,0.000000,549.125000,455.269745,398.361023,0.000000,-nan,0.000000,0.000000,-nan,0.000000,1647.183000
+micro_alltoall_1,test1,0.001000,0.001000,0.001000,549.018000,0.000000,0.000000,549.018000,455.358490,398.438690,0.000000,-nan,0.000000,0.000000,-nan,0.000000,1647.183000
+micro_alltoall_2,test1,0.001000,0.001000,0.001000,549.022000,0.000000,0.000000,549.022000,455.355164,398.435760,0.000000,-nan,0.000000,0.000000,-nan,0.000000,1647.183000
+SUM,test1,0.003000,0.003000,0.003000,1647.165000,0.000000,0.000000,1647.165000,NONE,NONE,0.000000,NONE,NONE,0.000000,NONE,NONE
+total exposed comm,1647.174000,total comp,0.009000,total time,1647.183000

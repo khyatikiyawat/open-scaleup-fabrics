@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it as below. Please also cite SimAI (see THIRD_PARTY_NOTICES.md)."
+title: "open-scaleup-fabrics: SimAI packet-level comparison of NVLink 4 and an Ethernet scale-up (ESUN) fabric"
+type: software
+authors:
+  - family-names: Ozer
+    given-names: Nebil
+    affiliation: University of Virginia
+  - family-names: Kiyawat
+    given-names: Khyati
+    affiliation: University of Virginia
+version: "1.0-report"
+date-released: "2026-12-12"
+license: Apache-2.0
+keywords:
+  - scale-up networks
+  - NVLink
+  - Ethernet
+  - ESUN
+  - SimAI
+  - ns-3
+  - collective communication
+abstract: >-
+  Artifact for the CS 6457 (Computer Networks) project "Investigating the Push for Open Standards for Scale-up and
+  Scale-out Fabrics". It contains patches to SimAI, topologies, configurations, workloads, run plan, raw run
+  summaries, processed results, figure scripts and documentation for 359 packet-level simulations comparing an
+  8-GPU NVLink 4 domain with an Ethernet scale-up fabric modeled with a common RDMA transport. Code is Apache-2.0;
+  data, figures and documentation are CC-BY-4.0; the ns-3 patch is GPL-2.0-only.
+references:
+  - type: conference-paper
+    title: "SimAI: Unifying Architecture Design and Performance Tuning for Large-Scale Large Language Model Training with Scalability and Precision"
+    authors:
+      - family-names: Wang
+        given-names: Xizheng
+    collection-title: "22nd USENIX Symposium on Networked Systems Design and Implementation (NSDI '25)"
+    year: 2025
+    url: "https://ennanzhai.github.io/pub/nsdi25spring-simai.pdf"
+  - type: software
+    title: SimAI
+    repository-code: "https://github.com/aliyun/SimAI"
+    commit: a57d765c5478f319c5f5ab6fdc53f9cc7f461743
+    license: Apache-2.0

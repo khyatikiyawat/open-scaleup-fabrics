@@ -1,0 +1,86 @@
+open-scaleup-fabrics patch 0001 for ns-3-alibabacloud 3e0c7c1 (apply in the ns-3-alibabacloud submodule root).
+Exact packet serialization time: computed in picoseconds with the sub-nanosecond remainder carried per device and per
+queue pair (was truncated to whole ns). Evidence: docs/MODIFICATIONS.md (M2).
+License: GPL-2.0-only, same as ns-3-alibabacloud (derivative of GPL-2.0 code).
+
+diff --git a/simulation/src/point-to-point/model/qbb-net-device.cc b/simulation/src/point-to-point/model/qbb-net-device.cc
+index 6d191ed..fce267e 100644
+--- a/simulation/src/point-to-point/model/qbb-net-device.cc
++++ b/simulation/src/point-to-point/model/qbb-net-device.cc
+@@ -605,7 +605,7 @@ namespace ns3 {
+ 		m_txMachineState = BUSY;
+ 		m_currentPkt = p;
+ 		m_phyTxBeginTrace(m_currentPkt);
+-		Time txTime = m_bps.CalculateBytesTxTime(p->GetSize());
++		Time txTime = ExactTxTimeWithCarry(m_bps, p->GetSize(), m_txCarryPs);  // [nvlink-esun-study patch]
+         //添加当前qp所要发送的最后一个packet txtime后回调 根据mtu
+         //根据qpindex
+         // 添加一个回调
+@@ -655,7 +655,7 @@ namespace ns3 {
+ 		m_txMachineState = BUSY;
+ 		m_currentPkt = p;
+ 		m_phyTxBeginTrace(m_currentPkt);
+-		Time txTime = m_bps.CalculateBytesTxTime(p->GetSize());
++		Time txTime = ExactTxTimeWithCarry(m_bps, p->GetSize(), m_txCarryPs);  // [nvlink-esun-study patch]
+ 		if(m_rdmaEQ!=nullptr&&m_rdmaEQ->m_qpGrp!=nullptr && m_node->GetNodeType() == 2){
+ 			// int qIndex = m_rdmaEQ->GetNextQindex(m_paused);
+ 			// if(qIndex != -1024) {
+diff --git a/simulation/src/point-to-point/model/qbb-net-device.h b/simulation/src/point-to-point/model/qbb-net-device.h
+index 4ffd88d..54d171d 100644
+--- a/simulation/src/point-to-point/model/qbb-net-device.h
++++ b/simulation/src/point-to-point/model/qbb-net-device.h
+@@ -138,6 +138,7 @@ public:
+ 	TracedCallback<Ptr<const Packet>, uint32_t> m_traceDrop;
+ 	TracedCallback<uint32_t> m_tracePfc; // 0: resume, 1: pause
+ protected:
++	uint64_t m_txCarryPs = 0;	// [nvlink-esun-study patch] sub-ns serialization remainder
+ 
+ 	//Ptr<Node> m_node;
+ 
+diff --git a/simulation/src/point-to-point/model/rdma-hw.cc b/simulation/src/point-to-point/model/rdma-hw.cc
+index 736969a..a046af4 100644
+--- a/simulation/src/point-to-point/model/rdma-hw.cc
++++ b/simulation/src/point-to-point/model/rdma-hw.cc
+@@ -733,9 +733,9 @@ void RdmaHw::PktSent(Ptr<RdmaQueuePair> qp, Ptr<Packet> pkt, Time interframeGap)
+ void RdmaHw::UpdateNextAvail(Ptr<RdmaQueuePair> qp, Time interframeGap, uint32_t pkt_size){
+ 	Time sendingTime;
+ 	if (m_rateBound)
+-		sendingTime = interframeGap + qp->m_rate.CalculateBytesTxTime(pkt_size);
++		sendingTime = interframeGap + ExactTxTimeWithCarry(qp->m_rate, pkt_size, qp->m_pacingCarryPs);  // [nvlink-esun-study patch]
+ 	else
+-		sendingTime = interframeGap + qp->m_max_rate.CalculateBytesTxTime(pkt_size);
++		sendingTime = interframeGap + ExactTxTimeWithCarry(qp->m_max_rate, pkt_size, qp->m_pacingCarryPs);  // [nvlink-esun-study patch]
+ 	qp->m_nextAvail = Simulator::Now() + sendingTime;
+ }
+ 
+diff --git a/simulation/src/point-to-point/model/rdma-queue-pair.h b/simulation/src/point-to-point/model/rdma-queue-pair.h
+index b2876bd..36858fc 100644
+--- a/simulation/src/point-to-point/model/rdma-queue-pair.h
++++ b/simulation/src/point-to-point/model/rdma-queue-pair.h
+@@ -12,6 +12,18 @@
+ 
+ namespace ns3 {
+ 
++// [nvlink-esun-study patch] Exact serialization time with a sub-ns carry.
++// DataRate::CalculateBytesTxTime() is Seconds(bytes*8)/bps, an integer division of a Time whose
++// resolution is 1 ns, so every packet's tx time was truncated to whole ns (e.g. 10.38 -> 10 ns,
++// 0.85 -> 0 ns). Here the tx time is computed in ps and the sub-ns remainder is carried to the next
++// packet of the same device/QP, so the long-run rate is exact and per-packet error is < 1 ns.
++inline Time ExactTxTimeWithCarry(const DataRate &rate, uint32_t bytes, uint64_t &carry_ps) {
++	unsigned __int128 ps = (unsigned __int128)bytes * 8u * 1000000000000ull / rate.GetBitRate();
++	uint64_t total = carry_ps + (uint64_t)ps;
++	carry_ps = total % 1000;
++	return NanoSeconds((int64_t)(total / 1000));
++}
++
+ class RdmaQueuePair : public Object {
+ public:
+ 	Time startTime;
+@@ -27,6 +39,7 @@ public:
+ 	DataRate m_max_rate; // max rate
+ 	bool m_var_win; // variable window size
+ 	Time m_nextAvail;	//< Soonest time of next send
++	uint64_t m_pacingCarryPs = 0;	// [nvlink-esun-study patch] sub-ns pacing remainder
+ 	uint32_t wp; // current window of packets
+ 	uint32_t lastPktSize;
+ 	Callback<void> m_notifyAppFinish;

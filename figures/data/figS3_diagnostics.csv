@@ -1,0 +1,8 @@
+diagnostic_run,baseline_run,diag_us,baseline_us,change_pct
+diag_nowin_nvlink_base__allreduce_256M,nvlink_base__allreduce_256M,1238.55,1238.55,0.0
+diag_nowin_esun_base__allreduce_256M,esun_base__allreduce_256M,1404.468,1404.468,0.0
+diag_nowin_esun_iso3600_lat25__allreduce_256M,esun_iso3600_lat25__allreduce_256M,1256.406,1296.413,-3.086
+diag_nowin_esun_P256_O54__allreduce_256M,esun_P256_O54__allreduce_256M,2111.635,2113.136,-0.071
+diag_ackprio_esun_base__allreduce_256M,esun_base__allreduce_256M,1404.468,1404.468,0.0
+diag_ackprio_esun_iso3600_lat25__allreduce_256M,esun_iso3600_lat25__allreduce_256M,1296.413,1296.413,0.0
+diag_noqcn_esun_iso3600_lat25__allreduce_256M,esun_iso3600_lat25__allreduce_256M,1296.413,1296.413,0.0

@@ -1,0 +1,7 @@
+payload_B,overhead_B,run_id,esun_us,nvlink4_us,esun_slower_pct
+256,54,esun_P256_O54__allreduce_1G,7940.875,4455.548,78.224
+256,82,esun_P256_O82__allreduce_1G,7575.712,4455.548,70.029
+1024,54,esun_P1024_O54__allreduce_1G,5669.536,4455.548,27.247
+1024,82,esun_P1024_O82__allreduce_1G,5680.605,4455.548,27.495
+4096,54,esun_base__allreduce_1G,5087.561,4455.548,14.185
+4096,82,esun_P4096_O82__allreduce_1G,5118.739,4455.548,14.885

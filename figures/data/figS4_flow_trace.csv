@@ -1,0 +1,8 @@
+run_family,label,flows,flows_per_link,mean_fct_over_ideal,max_fct_over_ideal
+nvlink_base,NVLink 4 (8 flows per link),2688,8,1.0026,1.0033
+esun_iso3600,"ESUN 3.6 Tb/s, 200 ns",336,1,1.0293,1.0296
+esun_iso3600_lat25,"ESUN 3.6 Tb/s, 25 ns",336,1,1.0672,1.078
+diag_nowin_esun_iso3600_lat25,"ESUN 3.6 Tb/s, 25 ns, no window",336,1,1.0297,1.0299
+esun_base,"ESUN 3.2 Tb/s, 200 ns",336,1,1.0311,1.0321
+esun_N8,"ESUN 6.4 Tb/s, 200 ns",336,1,1.0397,1.0402
+esun_P256_O54,"ESUN 3.2 Tb/s, 256 B payload",336,1,1.3591,1.3837

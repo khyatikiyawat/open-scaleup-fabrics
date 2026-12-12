@@ -1,0 +1,35 @@
+open-scaleup-fabrics patch 0001 for aicb 23eec3c (apply in the aicb submodule root).
+AIOB fixes: optional deep_gemm import; one untimed warm-up pass before compute timing.
+Evidence: docs/MODIFICATIONS.md (M4, M5). License: Apache-2.0, same as aicb.
+
+diff --git a/utils/utils.py b/utils/utils.py
+index 1eeb5fe..0882edb 100755
+--- a/utils/utils.py
++++ b/utils/utils.py
+@@ -280,6 +280,11 @@ def get_comp_out(args):
+             device=device,
+             dtype=torch.int64,
+         )
++        # [nvlink-esun-study patch] one untimed warm-up pass (CUDA context, cuBLAS/flash-attn autotuning);
++        # without it the first iteration's embedding measured 1.44 s and dominated the average.
++        measure_model(masked_input)
++        measure_model.time_list = {}
++        torch.cuda.synchronize()
+         filepath = measure_model(masked_input)
+         return filepath
+ 
+diff --git a/workload_generator/mocked_model/training/AiobDeepSeek.py b/workload_generator/mocked_model/training/AiobDeepSeek.py
+index f2f70a1..838eb69 100644
+--- a/workload_generator/mocked_model/training/AiobDeepSeek.py
++++ b/workload_generator/mocked_model/training/AiobDeepSeek.py
+@@ -165,7 +165,9 @@ except ImportError as e:
+            cd DeepGEMM
+            ./install.sh
+     """)
+-    raise e
++    # [nvlink-esun-study patch] deep_gemm is only used by the DeepSeek FP8 MoE kernels; do not abort
++    # AIOB for Megatron/Llama models, which import this module but never call deep_gemm.
++    deep_gemm = None
+ 
+ 
+ # from deepgemm/tests

@@ -1,0 +1,43 @@
+open-scaleup-fabrics patch 0001 for SimAI a57d765 (apply in the SimAI repository root).
+AS_SEND_LAT is parsed as a float in microseconds (was std::stoi), and the default send-latency tables are no longer
+multiplied by 1000. Evidence: docs/MODIFICATIONS.md (M1). License: Apache-2.0, same as the patched SimAI file.
+
+diff --git a/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h b/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h
+index 8537176..09e4c14 100644
+--- a/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h
++++ b/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h
+@@ -151,7 +151,7 @@ void SendFlow(int src, int dst, uint64_t maxPacketCount,
+     /* PAT:        baseLat(8)+hwLat_NET(0,0,14), Simple-only  */  {0, 0, 22000},
+   };
+ 
+-  int send_lat = 6000; // default fallback (6 μs)
++  double send_lat = 6000; // default fallback (6 us); unit: ns  [nvlink-esun-study patch]
+   int algo = request->flowTag.algorithm;
+   int proto = request->flowTag.protocol;
+   if (algo >= 0 && algo < 7 && proto >= 0 && proto < 3) {
+@@ -169,13 +169,14 @@ void SendFlow(int src, int dst, uint64_t maxPacketCount,
+   const char* send_lat_env = std::getenv("AS_SEND_LAT");
+   if (send_lat_env) {
+     try {
+-      send_lat = std::stoi(send_lat_env);
++      send_lat = std::stod(send_lat_env) * 1000.0; // AS_SEND_LAT in us (float allowed) -> ns  [nvlink-esun-study patch]
+     } catch (const std::invalid_argument& e) {
+       NcclLog->writeLog(NcclLogLevel::ERROR,"send_lat set error");
+       exit(-1);
+     }
+   }
+-  send_lat *= 1000; // ns → ps (ns3 Time unit)
++  // [nvlink-esun-study patch] removed 'send_lat *= 1000': ns-3 Time resolution is ns (default),
++  // and the table values are already in ns, so the extra x1000 made them ms.
+   flow_input.idx++;
+   if(real_PacketCount == 0) real_PacketCount = 1;
+     MockNcclLog* NcclLog = MockNcclLog::getInstance();
+@@ -192,7 +193,7 @@ void SendFlow(int src, int dst, uint64_t maxPacketCount,
+     MtpInterface::explicitCriticalSection cs;
+     #endif
+     ApplicationContainer appCon = clientHelper.Install(n.Get(src));
+-    appCon.Start(Time(send_lat));
++    appCon.Start(NanoSeconds((int64_t)(send_lat + 0.5)));  // [nvlink-esun-study patch]
+     waiting_to_sent_callback[std::make_pair(request->flowTag.current_flow_id,std::make_pair(src,dst))]++;
+     waiting_to_notify_receiver[std::make_pair(request->flowTag.current_flow_id,std::make_pair(src,dst))]++;
+     #ifdef NS3_MTP

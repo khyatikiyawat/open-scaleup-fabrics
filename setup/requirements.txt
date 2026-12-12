@@ -1,0 +1,2 @@
+# Level A (figures and report numbers). Tested: Python 3.12.16 and 3.14.7 with matplotlib 3.11.2.
+matplotlib>=3.8

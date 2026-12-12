@@ -1,0 +1,10 @@
+File name, Expose DP comm, Expose DP_EP comm, Expose TP comm, Expose_EP_comm, Expose_PP_comm, bubble time, total comp, total exposed comm, Total time
+test1, 0 (0.00%), 0 (0.00%), 267 (99.99%), 0 (0.00%), 0 (0.00%), 0 (0.00%), 0 (0.01%), 267 (99.99%), 267
+layer_name,test1,fwd compute,wg compute,ig compute,fwd exposed comm,wg exposed comm,ig exposed comm,fwd total comm,algbw,busbw,wg total comm,algbw,busbw,ig total comm,algbw,busbw,workload finished at
+micro_allreduce_0,test1,0.001000,0.001000,0.001000,53.301000,0.000000,0.000000,53.301000,293.146484,513.006348,0.000000,-nan,0.000000,0.000000,-nan,0.000000,266.537000
+micro_allreduce_1,test1,0.001000,0.001000,0.001000,53.303000,0.000000,0.000000,53.303000,293.135468,512.987061,0.000000,-nan,0.000000,0.000000,-nan,0.000000,266.537000
+micro_allreduce_2,test1,0.001000,0.001000,0.001000,53.299000,0.000000,0.000000,53.299000,293.157471,513.025574,0.000000,-nan,0.000000,0.000000,-nan,0.000000,266.537000
+micro_allreduce_3,test1,0.001000,0.001000,0.001000,53.303000,0.000000,0.000000,53.303000,293.135468,512.987061,0.000000,-nan,0.000000,0.000000,-nan,0.000000,266.537000
+micro_allreduce_4,test1,0.001000,0.001000,0.001000,53.301000,0.000000,0.000000,53.301000,293.146484,513.006348,0.000000,-nan,0.000000,0.000000,-nan,0.000000,266.537000
+SUM,test1,0.005000,0.005000,0.005000,266.507000,0.000000,0.000000,266.507000,NONE,NONE,0.000000,NONE,NONE,0.000000,NONE,NONE
+total exposed comm,266.522000,total comp,0.015000,total time,266.537000
